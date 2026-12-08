@@ -5,7 +5,7 @@ on:
     - cron: '37 14 * * *'
   push:
     branches: [main]
-    paths: ['site/index.html', 'refresh.py', '.github/workflows/publish.yml', 'tests/**']
+    paths: ['site/index.html', 'refresh.py', 'forward.py', '.github/workflows/publish.yml', 'tests/**']
 permissions:
   contents: write
   pages: write
@@ -19,16 +19,19 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests
       - run: python refresh.py --days 45
+      - run: python forward.py
       - name: Save historical database
         run: |
           git config user.name 'forecast-lab[bot]'
           git config user.email 'forecast-lab[bot]@users.noreply.github.com'
-          git add archive/games.json archive/coverage.json site/data.json
+          git add archive/games.json archive/coverage.json archive/forward_batches.json site/data.json site/forward.json
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh historical sports data'
             git push origin HEAD:main
