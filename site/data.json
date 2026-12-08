@@ -1,6 +1,6 @@
 {
  "version": "Elo-history-1.0",
- "generated_at": "2026-12-08T16:55:41.258929+00:00",
+ "generated_at": "2026-12-08T21:31:41.551195+00:00",
  "historical_through": "2026-11-24",
  "leagues": [
   "NBA",
@@ -18,8 +18,8 @@
  "raw_count": 2454,
  "tie_count": 2,
  "coverage_count": 495,
- "attempted": 495,
- "successful": 495,
+ "attempted": 33,
+ "successful": 33,
  "errors": [],
  "rows": [
   {
