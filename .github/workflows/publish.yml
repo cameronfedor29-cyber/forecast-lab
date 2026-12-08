@@ -1,0 +1,49 @@
+name: Refresh historical data and publish
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 14 * * *'
+  push:
+    branches: [main]
+    paths: ['site/index.html', 'refresh.py', '.github/workflows/publish.yml', 'tests/**']
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: forecast-lab-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests
+      - run: python refresh.py --days 45
+      - name: Save historical database
+        run: |
+          git config user.name 'forecast-lab[bot]'
+          git config user.email 'forecast-lab[bot]@users.noreply.github.com'
+          git add archive/games.json archive/coverage.json site/data.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh historical sports data'
+            git push origin HEAD:main
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish dashboard
+        id: deployment
+        uses: actions/deploy-pages@v4
