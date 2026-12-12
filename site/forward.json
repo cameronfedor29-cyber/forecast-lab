@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T16:02:27.351061+00:00",
+ "generated_at": "2026-12-12T15:38:20.850419+00:00",
  "batches": [
   {
    "date": "2026-12-08",
@@ -87,6 +87,28 @@
    "revealed": [],
    "unmatched": 10,
    "historical_data_through": "2026-11-27",
+   "errors": []
+  },
+  {
+   "date": "2026-12-12",
+   "recorded_at": "2026-12-12T15:38:22.354817+00:00",
+   "version": "Forward-Elo-1.0",
+   "count": 10,
+   "commitments": [
+    "43e67f95cd6c3692b346e12c2057226c10bc6a2bab56929fd4b9b21e14d574ae",
+    "d86c62883f057bb2440f599202a67a227a873e24349d7e9622dd5c850f5f5875",
+    "bc81640b13663895c7434212748c4e2ef9af2db7706a03a4585d2b02a2176fe3",
+    "21e1ad9ffb6fda11b5ed98bcaec727aa2b40827285544b03d4ec16fad0c9acc6",
+    "97e97995d6263863e21727a1e468d00cff8a181e72724d42a692f10fd2bf3ea4",
+    "a762bf922c17daa5d18a40f318c4e32774d47e14fcbed17eb4dc50c5ea1ebc8c",
+    "c3a4893646488820a9f3e49b4b2af3d7b19024467250d7fc017dd8b059b49a1b",
+    "ba6346682f67d7ce945120e826b5cb70ae390cb8cb212c51fbce0089f859665b",
+    "2949643af847d6e06f9a672ff195bc7cccfda2d4e3458b20bf104efbe7270194",
+    "abc15eaeaa89511c5423469efe5c774cdf38c64feb66b584c3ce8a59f17fda18"
+   ],
+   "revealed": [],
+   "unmatched": 10,
+   "historical_data_through": "2026-11-28",
    "errors": []
   }
  ],
